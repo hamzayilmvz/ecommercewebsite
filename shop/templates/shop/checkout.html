@@ -1,0 +1,14 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Ödeme{% endblock %}
+
+{% block content %}
+    <h1>Ödeme Sayfası</h1>
+
+    <p><strong>Toplam Tutar:</strong> ${{ total_price }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Ödeme Yap</button>
+    </form>
+{% endblock %}

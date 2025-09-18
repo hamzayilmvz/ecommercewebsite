@@ -1,0 +1,45 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Sepet{% endblock %}
+
+{% block content %}
+<h1>Sepetim</h1>
+
+{% if cart_items %}
+<table style="width:100%; border-collapse: collapse;">
+    <tr style="border-bottom:1px solid #ccc;">
+        <th>Ürün</th>
+        <th>Adet</th>
+        <th>Fiyat</th>
+        <th>İşlemler</th>
+    </tr>
+    {% for item in cart_items %}
+    <tr style="border-bottom:1px solid #eee;">
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>${{ item.product.price }}</td>
+        <td>
+            <form action="{% url 'increase_quantity' item.id %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button style="padding:5px 8px; background:#007bff; color:white; border:none; border-radius:4px;">+</button>
+            </form>
+            <form action="{% url 'decrease_quantity' item.id %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button style="padding:5px 8px; background:#ffc107; color:white; border:none; border-radius:4px;">-</button>
+            </form>
+            <form action="{% url 'remove_from_cart' item.id %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button style="padding:5px 8px; background:#dc3545; color:white; border:none; border-radius:4px;">Sil</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p style="margin-top:15px;"><strong>Toplam Tutar:</strong> ${{ total_price }}</p>
+<a href="{% url 'checkout' %}" style="padding:10px 15px; background:#28a745; color:white; border:none; border-radius:5px; text-decoration:none;">Ödeme Yap</a>
+
+{% else %}
+<p>Sepetiniz boş</p>
+{% endif %}
+{% endblock %}
